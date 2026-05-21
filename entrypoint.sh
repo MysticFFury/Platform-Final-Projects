@@ -1,6 +1,10 @@
 #!/bin/bash
 set -e
 
+mkdir -p /app/var/cache /app/var/log
+chown -R www-data:www-data /app/var
+chmod -R 775 /app/var
+
 echo "Migrating..."
 php bin/console doctrine:migrations:migrate --env=prod --no-interaction
 
@@ -8,7 +12,7 @@ echo "Starting PHP-FPM..."
 php-fpm -F &
 
 # A short sleep is fine to let FPM bind to its socket/port
-sleep 2 
+sleep 2
 
 echo "Starting Nginx..."
 nginx -g "daemon off;" &
